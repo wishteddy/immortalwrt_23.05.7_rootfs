@@ -87,11 +87,11 @@ jobs:
           sudo mkdir -p /builder
           sudo mount "${build_dev}" /builder
           sudo chown -R runner:runner /builder
-          echo "build_dir=/builder/openwrt" >> "${GITHUB_OUTPUT}"
+          echo "build_dir=/builder/immortalwrt" >> "${GITHUB_OUTPUT}"
           df -hT
 
       # ------------------------------------------------------------------
-      - name: 拉取 OpenWrt 源码
+      - name: 拉取 ImmortalWrt 源码
         run: |
           set -e
           git clone -b "${{ inputs.immortalwrt_version }}" --depth 1 \
