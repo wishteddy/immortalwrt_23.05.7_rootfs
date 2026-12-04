@@ -1,4 +1,4 @@
-# 纯净 OpenWrt Rootfs 构建
+# 纯净 ImmortalWrt Rootfs 构建
 
 用 GitHub Actions 从 OpenWrt 官方源码编译一份**纯净**的 `armsr/armv8` rootfs，并上传到 GitHub Release，
 供后续 [ophub/amlogic-s9xxx-openwrt](https://github.com/ophub/amlogic-s9xxx-openwrt) 的打包 Action 配内核出固件。
@@ -24,11 +24,11 @@
 1. 把本目录内容推到你自己的 GitHub 仓库。
 2. 仓库 **Settings → Actions → General → Workflow permissions** 选 **Read and write permissions**（否则推 Release 会 403）。
 3. **Actions → Build Pure Rootfs → Run workflow**，按需填写参数：
-   - `openwrt_version`：如 `v24.10.4`
+   - `immortalwrt_version`：如 `v23.05.7`
    - `rootfs_tag`：Release tag 名，默认 `pure-rootfs`（第二阶段打包时按此 tag 下载）
    - `config_file`：配置文件路径，默认 `config/rootfs.config`
    - `use_cache`：是否启用 ccache / staging_dir 缓存（强烈建议开）
-4. 跑完后在对应 Release 里得到 `openwrt-armvirt-64-default-rootfs.tar.gz`。
+4. 跑完后在对应 Release 里得到 `immortalwrt-23.05.7-armsr-armv8-rootfs.tar.gz`。
 
 ## 怎么加减组件
 
