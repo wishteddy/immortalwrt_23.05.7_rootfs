@@ -1,0 +1,11 @@
+# OpenWrt 源码不在本仓库内（由 workflow 在 runner 上 clone）
+openwrt/
+
+# 本地编译残留
+*.o
+*.tmp
+.DS_Store
+
+# 产物
+*-rootfs.tar.gz
+openwrt-armvirt-64-default-rootfs.tar.gz
