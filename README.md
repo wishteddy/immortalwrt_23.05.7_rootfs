@@ -16,7 +16,7 @@
 └── README.md
 ```
 
-核心思路：**`.config` 独立成文件**，workflow 运行时 `cp config/rootfs.config openwrt/.config && make defconfig`。
+核心思路：**`.config` 独立成文件**，workflow 运行时 `cp config/rootfs.config immortalwrt/.config && make defconfig`。
 以后加减组件只改 `config/rootfs.config`，不用碰 `.yml`。
 
 ## 使用步骤
