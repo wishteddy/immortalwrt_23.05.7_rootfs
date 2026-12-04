@@ -1,6 +1,6 @@
 # 纯净 ImmortalWrt Rootfs 构建
 
-用 GitHub Actions 从 OpenWrt 官方源码编译一份**纯净**的 `armsr/armv8` rootfs，并上传到 GitHub Release，
+用 GitHub Actions 从 ImmortalWrt 官方源码编译一份**纯净**的 `armsr/armv8` rootfs，并上传到 GitHub Release，
 供后续 [ophub/amlogic-s9xxx-openwrt](https://github.com/ophub/amlogic-s9xxx-openwrt) 的打包 Action 配内核出固件。
 
 ## 目录结构
