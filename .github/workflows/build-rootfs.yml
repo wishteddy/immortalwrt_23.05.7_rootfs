@@ -1,6 +1,6 @@
 # =============================================================================
 # 编译纯净 OpenWrt rootfs (armsr/armv8) 并上传到 GitHub Release
-# 用法：Actions -> Build Pure Rootfs -> Run workflow
+# 用法：Actions -> Build Rootfs -> Run workflow
 # 加减组件：只改 config/rootfs.config，不用动本文件
 #
 # 改动要点（相对初版）：
@@ -13,7 +13,7 @@
 #   6. Release 时间改用 run_started_at（workflow_dispatch 没有 head_commit）
 #   7. 精简用不到的 apt 包
 # =============================================================================
-name: Build Pure Rootfs
+name: Build Rootfs
 
 on:
   workflow_dispatch:
