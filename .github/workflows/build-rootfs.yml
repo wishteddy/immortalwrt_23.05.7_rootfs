@@ -55,7 +55,7 @@ jobs:
     steps:
       # ------------------------------------------------------------------
       - name: 检出本仓库
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # ------------------------------------------------------------------
       - name: 初始化构建环境
@@ -106,7 +106,7 @@ jobs:
       #   staging_dir  —— 精确绑 config hash，换配置不复用，避免残留
       - name: 恢复 ccache 缓存
         if: ${{ inputs.use_cache }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ steps.disk.outputs.build_dir }}/.ccache
           key: ccache-${{ inputs.openwrt_version }}-${{ hashFiles(inputs.config_file) }}
@@ -116,7 +116,7 @@ jobs:
 
       - name: 恢复 staging_dir 缓存
         if: ${{ inputs.use_cache }}
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ steps.disk.outputs.build_dir }}/staging_dir
           key: staging-${{ inputs.openwrt_version }}-${{ hashFiles(inputs.config_file) }}
@@ -195,14 +195,14 @@ jobs:
       # ------------------------------------------------------------------
       - name: 保存 ccache 缓存
         if: ${{ inputs.use_cache && steps.compile.outputs.status == 'success' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ steps.disk.outputs.build_dir }}/.ccache
           key: ccache-${{ inputs.openwrt_version }}-${{ hashFiles(inputs.config_file) }}-${{ github.run_id }}
 
       - name: 保存 staging_dir 缓存
         if: ${{ inputs.use_cache && steps.compile.outputs.status == 'success' }}
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ steps.disk.outputs.build_dir }}/staging_dir
           key: staging-${{ inputs.openwrt_version }}-${{ hashFiles(inputs.config_file) }}-${{ github.run_id }}
